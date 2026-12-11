@@ -1,9 +1,14 @@
 # C-Sharp Coding Standards
 
+## EditorConfig
+
+In addition to standards in this file, the `.editorconfig` file will include
+expectations that are not documented here.
+
 ## Files
 
 - One type per file, avoid nested types except for low-visibility modes like
-  `private`.
+  `private` or `protected`.
 - Simple one-line types can be defined in another type's file IFF the type is a
   simple one-line declaration and is primarily used by that class.  Bonus points
   if it is prefixed with the class name (eg: `SomeClass` and simple type
@@ -24,20 +29,31 @@
   for-loop counter, or the first char of the object's name
   (`bookCollection.Select(b => b.Title)`).
 
-### Namespace Imports
+## Namespace Imports
 
 - **Global usings**: Use `global using` directives in `GlobalUsings.cs` to
-  import namespaces that are heavily used across most files..
+  import namespaces that are heavily used across most files.
 - **File-level usings**: Place `using` directives before the namespace
   declaration.
 - Do not redundantly `using` the namespaces already provided by
   `<ImplicitUsings>enable</ImplicitUsings>` in `Standard.props`.
 
+## Operators
 
-## Indentation
+- Prefer `+= 1` or `-= 1` over the unary `++` and `--` operators (I dislike
+  the `i++` vs `++i` consideration).
+- Use parens where operators are mixed and order-of-operations is
+  less-well-known, even if it is not necessary.
+  - `||` operations should almost always be in parens in expressions with mixed
+    operators.
+
+## Whitespace and Layout
+
+### Indentation
 
 - Use **spaces** for indentation (not tabs).
-- When breaking up a expression of peer-level tokens across multiple lines, indent the successive lines. Eg:
+- When breaking up a expression of peer-level tokens across multiple lines,
+  indent the successive lines. Eg:
 
   ```csharp
   result = myCollection
@@ -60,7 +76,7 @@
 - Child levels of the parse-tree should almost always be indented.
 - Avoid horizontal alignment.
 
-## Braces (OTBS - Open on Same Line)
+### Braces (OTBS - Open on Same Line)
 
 - Open braces on the same line as the declaration, closing brace on its own
   line.
@@ -92,12 +108,8 @@
   empty class bodies `{ }`.
 - Use `dotnet format` to apply styling to files.
 
-## Parens
+### Parens
 
-- Use parens where operators are mixed and order-of-operations is
-  less-well-known, even if it is not necessary.
-- `||` operations should almost always be in parens in expressions with mixed
-  operators.
 - Existing code is inconsistent for trailing parens in multi-line blocks,
   whether or not it should be linebreak-before `)` or not.  Use whichever
   convention is common in the codebase.  So both of the following examples are
@@ -119,7 +131,7 @@
     secondParam,
     thirdParam);
 
-## Linebreaks
+### Linebreaks
 
 - Break logical statements on new lines if they're too long. A line of code
   should have only one or two concerns.  Multiple semicoloned statements is a
@@ -162,7 +174,7 @@
       : DoSomethingElse();
   ```
 
-## Comments
+### Comments
 
 - Use **XML-style comments** (`///`) for documentation on classes, methods,
   properties, and public APIs.
@@ -199,8 +211,8 @@ generally not have the `is` prefix common in C#.
 ### Boolean Parameters
 
 - Boolean parameters should be at the end of the parameter-set.
-- Use `is`, `can`, `are`, or `do` prefix for boolean parameters where helpful
-  for readability:
+- Use `is`, `can`, `are`, `should`, or `do` prefix (or other unambiguously
+  Boolean short verbs) for boolean parameters where helpful for readability:
 
   ```csharp
   public void RunGame(
